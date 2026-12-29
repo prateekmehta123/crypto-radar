@@ -35,6 +35,20 @@ header .w{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-b
 <section id="hero"><div class="w"><div><p id="state">Loading</p><p id="p">–</p><p id="say">Chance that BTC trades 1.5% away from the current price within the next hour.</p><p id="lv" class="s" style="margin-top:8px"></p></div>
 <div><h2 style="margin-bottom:8px">What is driving it</h2><div id="drv"></div><p class="s" style="margin-top:6px">Bars to the right raise the chance, bars to the left lower it. The centre line is a typical day.</p></div></div></section>
 <style>
+#sw{padding-block:32px;border-bottom:1px solid var(--rule)}#sw>.s{max-width:80ch;margin-top:4px}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.pl>div{background:var(--mist);padding:18px 20px;border-radius:8px}.pl .on{background:var(--hot);color:#101418}.pl .on .s,.pl .on .up,.pl .on .dn{color:#101418}.pl .one{grid-column:1/-1}
+.pl h3{margin:0 0 2px;font-size:20px;font-weight:800}.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.lv div{font-size:14px}.lv b{display:block;font-size:clamp(19px,2.6vw,28px);font-weight:800;line-height:1.2}
+#sws{display:flex;flex-wrap:wrap;gap:8px 40px;margin:20px 0 8px}#sws div{font-size:14px;color:var(--soft)}#sws b{display:block;font-size:26px;font-weight:800;color:var(--ink);line-height:1.15}
+#sw details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+@media(max-width:700px){.pl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w" id="sw"><h2>Swing signal: entry, stop and target</h2>
+<p class="s">Goes with a 20-day breakout. A signal needs a 4-hour candle to close beyond the level, so a quick poke through does not count. Expect about 3 a month. This is separate from the 1-hour alert above.</p>
+<div class="pl" id="pl"><div class="one">Needs live Binance data.</div></div>
+<div id="sws"><div><b>39%</b>of trades won</div><div><b>+0.17%</b>average per trade after fees</div><div><b>10</b>losses in a row, worst run</div><div><b>20×</b>one trade’s risk, deepest drop</div></div>
+<p class="s"><strong>Tested on 113 trades from January 2024 to December 2026. The edge is small and may be luck.</strong> It did better from 2020 to 2023 (48% won, +1.11% per trade) and lost money in 2025. I picked this rule after seeing all these years, so the real result may be worse. Use it on paper first.</p>
+<details open><summary>Signals since June 2026</summary><table><thead><tr><th>Signal</th><th>Side</th><th>Entry</th><th>Result</th></tr></thead><tbody id="swt"></tbody></table><p class="s" style="margin-top:8px">Results take off 0.12% for fees and slippage, but not funding. If a candle touched both stop and target, it counts as a loss.</p></details></section>
+<style>
 #ch{padding-block:28px 8px}#ch svg{display:block;width:100%;height:340px;margin-top:10px;touch-action:pan-y}#ch text{font-size:13px;fill:var(--soft)}#tip{min-height:22px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;padding-block:32px;border-top:1px solid var(--rule)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule)}.row span:last-child{font-weight:700;text-align:right}
@@ -43,7 +57,7 @@ header .w{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-b
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="w" id="ch"><h2>Last 24 hours</h2><p class="s" id="tip">Price above, chance of a move below. Dashed lines mark alerts.</p><svg id="svg" role="img" aria-label="Price and chance of a fast move over the last 24 hours"></svg></section>
-<section class="w two"><div><h2>Who is pushing now</h2><p class="s">Context only. In the hour before past moves, delta pointed the right way about half the time, so this is not a long or short signal. Delta is market buying minus market selling, as a share of volume.</p><div id="flow"></div></div>
+<section class="w two"><div><h2>Who is pushing now</h2><p class="s">Context only. In the hour before past moves, delta pointed the right way about half the time, so do not use it alone to pick a side. Delta is market buying minus market selling, as a share of volume.</p><div id="flow"></div></div>
 <div><h2>Top and bottom watch</h2><p class="s">Fresh 24h highs and lows that hold for an hour. Only 22% went on to reverse 3% before breaking, about the same as chance.</p><div id="ext"></div></div></section>
 <style>
 #log{padding-block:32px;border-top:1px solid var(--rule)}.sum{display:flex;flex-wrap:wrap;gap:8px 44px;margin:14px 0}.sum div{font-size:14px;color:var(--soft)}.sum b{display:block;font-size:34px;line-height:1.1;color:var(--ink);font-weight:800}
@@ -52,7 +66,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font
 .cal{display:grid;grid-template-columns:84px minmax(0,1fr) 96px;gap:10px;align-items:center;font-size:14px;padding:5px 0}.cal i{display:block;height:9px;background:var(--ink)}.cal i+i{background:var(--hot);margin-top:3px}
 @media(max-width:800px){#how .w{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){table{font-size:13px}td,th{padding-right:6px}}
 </style>
-<section class="w" id="log"><h2>Alert record</h2><p class="s" id="lh"></p><div class="sum" id="sum"></div><table><thead><tr><th>Time</th><th>Chance</th><th>Price</th><th>Next hour</th></tr></thead><tbody id="tb"></tbody></table></section>
+<section class="w" id="log"><h2>1-hour alert record</h2><p class="s" id="lh"></p><div class="sum" id="sum"></div><table><thead><tr><th>Time</th><th>Chance</th><th>Price</th><th>Next hour</th></tr></thead><tbody id="tb"></tbody></table></section>
 <section id="how"><div class="w"><div><h2>How the chance is worked out</h2><p>A small model reads five things from Binance BTCUSDT perp: price swings over the last hour, day and week, trading volume over the last hour, and whether it is US morning (13:00 to 16:00 UTC).</p><p>It learned from December 2024 to December 2025, then was tested on the following year, which it had not seen.</p><p>Of the 1.5% moves in the test year, about 1 in 4 started with the chance already at 15% or more. Most moves will still come without a warning.</p><p>Fees and slippage are not included. This is not financial advice.</p></div><div><h2>Predicted against actual, test year</h2><p class="s">Top bar is what it predicted, yellow bar is what happened.</p><div id="cal" style="margin-top:10px"></div></div></div></section>
 <script>
 {
@@ -71,6 +85,19 @@ function merge(ks,ss){const m=new Map(live.map(b=>[b.t,b]));for(const k of ks){c
 async function full(){let end="",all=[];for(let i=0;i<3;i++){const k=await get(FH,"/fapi/v1/klines?symbol=BTCUSDT&interval=5m&limit=1500"+end);if(!k.length)break;all=k.concat(all);end="&endTime="+(k[0][0]-1)}let s=[];try{s=await get(SH,"/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=1000")}catch(e){}live=[];merge(all,s)}
 async function slow(){try{const h=await get(FH,"/futures/data/openInterestHist?symbol=BTCUSDT&period=5m&limit=400");h.forEach(x=>oi.set(+x.timestamp,+x.sumOpenInterest))}catch(e){try{const x=await get(FH,"/fapi/v1/openInterest?symbol=BTCUSDT");oi.set(Math.floor(Date.now()/M5)*M5,+x.openInterest);save("oi",[...oi].slice(-600))}catch(e){}}try{const x=await get(FH,"/fapi/v1/premiumIndex?symbol=BTCUSDT");prem=x.lastFundingRate*100}catch(e){}}
 const save=(k,v)=>{try{localStorage.setItem("btcmove."+k,JSON.stringify(v))}catch(e){}},load=(k,d)=>{try{return JSON.parse(localStorage.getItem("btcmove."+k))??d}catch(e){return d}};
+// swing rule on 4h bars, one trade at a time, scan starts at AN with no trade open
+const H4=144e5,AN=Date.UTC(2026,5,2,8);let h4=[],h4At=0,swSeen=null;
+async function load4(){let from=h4.length?h4[h4.length-1].t:AN-130*H4,m=new Map(h4.map(b=>[b.t,b]));for(let g=0;g<20;g++){const k=await get(FH,`/fapi/v1/klines?symbol=BTCUSDT&interval=4h&limit=1500&startTime=${from}`);k.forEach(x=>m.set(+x[0],pk(x)));if(k.length<1500)break;from=+k[k.length-1][0]+H4}h4=[...m.values()].sort((a,b)=>a.t-b.t)}
+function swing(b,now){const N=b.length,done=i=>b[i].t+H4<=now,mx=(i,f,g)=>{let v=b[i-120][f];for(let q=i-119;q<i;q++)v=g(v,b[q][f]);return v},atr=i=>{let a=0;for(let q=i-83;q<=i;q++)a+=Math.max(b[q].h-b[q].l,Math.abs(b[q].h-b[q-1].c),Math.abs(b[q].l-b[q-1].c));return a/84/b[i].c};
+const out=[];let i=b.findIndex(q=>q.t>=AN),open=null;while(i<N-1&&done(i)){const hi=mx(i,"h",Math.max),lo=mx(i,"l",Math.min),d=b[i].c>hi?1:b[i].c<lo?-1:0;if(!d){i++;continue}
+const w=2*atr(i),e=b[i+1].o,T={T:b[i].t+H4,d,e,sl:e*(1-d*w),tp:e*(1+2*d*w),w,r:null};let j=i+1;for(;j<N;j++){const q=b[j];if(d>0?q.l<=T.sl:q.h>=T.sl){const gap=d>0?q.o<T.sl:q.o>T.sl;T.r=d*((gap?q.o:T.sl)/e-1)-.0012;break}if(d>0?q.h>=T.tp:q.l<=T.tp){T.r=2*w-.0012;break}}
+out.push(T);if(T.r===null){open=T;break}i=j}
+let k=N-1;while(k>0&&!done(k))k--;const w=2*atr(k),hi=mx(k+1<N?k+1:N-1,"h",Math.max),lo=mx(k+1<N?k+1:N-1,"l",Math.min);return{out,open,w,hi,lo}}
+function drawSwing(){if(h4.length<140)return;const now=Date.now(),px=live.length?live[live.length-1].c:h4[h4.length-1].c,S=swing(h4,now),lv=(a,e,s,t)=>`<div class="lv"><div><b>${usd(e)}</b>${a}</div><div><b>${usd(s)}</b>Stop loss, ${pc((s/e-1)*100)}</div><div><b>${usd(t)}</b>Take profit, ${pc((t/e-1)*100)}</div></div>`;
+if(S.open){const o=S.open,g=o.d*(px/o.e-1);$("pl").innerHTML=`<div class="one on"><h3>${o.d>0?"Long":"Short"} signal open since ${tm(o.T,1)}</h3><p class="s">Now ${pc(g*100)} before fees, or ${(g/o.w).toFixed(1).replace("-","−")} times the amount risked.${Math.abs(px/o.e-1)>o.w*.5?" Price has already moved well away from the entry, so entering now changes the risk.":""}</p>${lv("Entry",o.e,o.sl,o.tp)}</div>`}
+else $("pl").innerHTML=[[1,S.hi,"Long","above"],[-1,S.lo,"Short","below"]].map(([d,e,n,w])=>`<div><h3 class="${d>0?"up":"dn"}">${n}: waiting</h3><p class="s">Only if a 4-hour candle closes ${w} ${usd(e)}, ${Math.abs((e/px-1)*100).toFixed(1)}% away. Levels are estimates until then.</p>${lv("Entry, about",e,e*(1-d*S.w),e*(1+2*d*S.w))}</div>`).join("");
+$("swt").innerHTML=S.out.slice().reverse().map(o=>`<tr><td>${tm(o.T,1)}</td><td class="${o.d>0?"up":"dn"}">${o.d>0?"Long":"Short"}</td><td>${usd(o.e)}</td><td>${o.r===null?"Open":(o.r>0?"Target ":"Stop ")+pc(o.r*100)}</td></tr>`).join("");
+const L=S.out.length?S.out[S.out.length-1].T:0;if(swSeen!==null&&L>swSeen)beep();swSeen=L}
 // model for every closed bar; index i is the last closed bar
 function model(b,n){const N=n+1,S=new Float64Array(N+1),Q=new Float64Array(N+1),V=new Float64Array(N+1);for(let i=0;i<N;i++){const r=i?Math.log(b[i].c/b[i-1].c):0;S[i+1]=S[i]+r;Q[i+1]=Q[i]+r*r;V[i+1]=V[i]+b[i].v}
 const sd=(i,k)=>{const s=S[i+1]-S[i+1-k],q=Q[i+1]-Q[i+1-k];return Math.log(Math.sqrt(Math.max(1e-14,(q-s*s/k)/(k-1)))*1e4)};const out=new Array(N).fill(null);
@@ -123,9 +150,9 @@ load("oi",[]).forEach(([a,b])=>oi.set(a,b));
 $("cal").innerHTML=CAL.map(([l,p,a])=>`<div class="cal"><span>${l}</span><div><i style="width:${p/65*100}%"></i><i style="width:${a/65*100}%"></i></div><span>${p}% / ${a}%</span></div>`).join("");
 let slowAt=0,first=true;
 async function tick(){if(busy)return;busy=true;try{const gap=live.length?(Date.now()-live[live.length-1].t)/M5:1e9;if(gap>8)await full();else{const[k,s]=await Promise.all([get(FH,"/fapi/v1/klines?symbol=BTCUSDT&interval=5m&limit=10"),get(SH,"/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=10").catch(()=>[])]);const was=[live.mm,live.mt];merge(k,s);[live.mm,live.mt]=was}
-if(Date.now()-slowAt>6e4){slowAt=Date.now();await slow()}okAt=Date.now();say("");if(mode==="live")$("conn").textContent="Live, "+new Date().toLocaleTimeString();if(mode==="replay"&&replay.auto){replay.auto=false;replay(false)}if(mode==="live")draw()}
+if(Date.now()-slowAt>6e4){slowAt=Date.now();await slow()}if(Date.now()-h4At>2e4){try{await load4();h4At=Date.now()}catch(e){}}okAt=Date.now();say("");drawSwing();if(mode==="live")$("conn").textContent="Live, "+new Date().toLocaleTimeString();if(mode==="replay"&&replay.auto){replay.auto=false;replay(false)}if(mode==="live")draw()}
 catch(e){if(first||Date.now()-okAt>3e4){say(first&&!live.length?"Can’t reach Binance from here, so this is a recorded replay. Download the file and open it in Chrome or another browser for live data. It goes live by itself once Binance answers.":"Lost the Binance connection. Numbers below may be old. Retrying.");if(mode==="live"){$("conn").textContent="Not connected";if(!live.length){replay.auto=true;replay(true,true)}}}}finally{first=false;busy=false}}
 tick();setInterval(tick,5000);
-if(location.hash==="#test")window.__t={model,alerts,get rb(){return rbars},replay,draw,set ri(v){ri=v},run};
+if(location.hash==="#test")window.__t={swing,get h4(){return h4},model,alerts,get rb(){return rbars},replay,draw,set ri(v){ri=v},run};
 }
 </script></body></html>
