@@ -1,0 +1,254 @@
+[
+ {
+  "id": "2026-12-30",
+  "video": "mVNHmKeYyc8",
+  "from": "2026-12-30T10:16:17+05:30",
+  "hours": 24,
+  "title": "Bitcoin & Ethereum Price Analysis, 30 Dec 2026",
+  "assets": {
+   "BTC": {
+    "bias": "Bearish on 4H, sitting in daily demand",
+    "note": "Two-way market. No long until 48,400 breaks and price pulls back. If the low is swept and the breakout fails, short the lower high.",
+    "zones": [
+     {
+      "n": "Upper supply",
+      "s": -1,
+      "lo": 49900,
+      "hi": 50120,
+      "tf": "4H"
+     },
+     {
+      "n": "15m supply",
+      "s": -1,
+      "lo": 49060,
+      "hi": 49295,
+      "tf": "15m",
+      "at": 73
+     },
+     {
+      "n": "Daily demand",
+      "s": 1,
+      "lo": 47050,
+      "hi": 48000,
+      "tf": "1D",
+      "at": 1
+     },
+     {
+      "n": "4H order block",
+      "s": 1,
+      "lo": 46690,
+      "hi": 47100,
+      "tf": "4H",
+      "at": 57
+     }
+    ],
+    "setups": [
+     {
+      "id": "l1",
+      "side": "long",
+      "type": "break-retest",
+      "name": "Breakout and pullback",
+      "level": 48450,
+      "targets": [
+       49060,
+       49900
+      ],
+      "at": 153,
+      "src": {
+       "level": "He says 48,400; the line he draws is at 48,450.",
+       "targets": "No long target given. Uses the two supply boxes on his chart."
+      }
+     },
+     {
+      "id": "s1",
+      "side": "short",
+      "type": "sweep-fail",
+      "name": "Failed breakout, lower high",
+      "sweep": 47683,
+      "cap": 48450,
+      "targets": [
+       46938
+      ],
+      "at": 110,
+      "src": {
+       "level": "Liquidity line on his chart at 47,683.",
+       "targets": "His arrow ends at 46,938, inside the 4H order block."
+      }
+     },
+     {
+      "id": "s3",
+      "side": "short",
+      "type": "zone-reject",
+      "built": true,
+      "name": "Rejection at 15m supply",
+      "lo": 49060,
+      "hi": 49295,
+      "targets": [
+       48450,
+       47683
+      ],
+      "at": 81,
+      "src": {
+       "level": "He marks this box and says a move up should try to reject there. 4H is still bearish.",
+       "targets": "Broken 48,450 line, then the 47,683 low."
+      }
+     },
+     {
+      "id": "l2",
+      "side": "long",
+      "type": "zone-reject",
+      "built": true,
+      "name": "Bounce from 4H order block",
+      "lo": 46690,
+      "hi": 47100,
+      "targets": [
+       47683,
+       48450
+      ],
+      "at": 57,
+      "src": {
+       "level": "He calls the area near 46,900 important if price falls.",
+       "targets": "The 47,683 line from below, then 48,450."
+      }
+     },
+     {
+      "id": "s2",
+      "side": "short",
+      "type": "break-retest",
+      "name": "Breakdown and pullback",
+      "level": 47683,
+      "targets": [
+       46938
+      ],
+      "at": 170,
+      "src": {
+       "level": "He says breakdown then retracement; level is his chart line.",
+       "targets": "Same 4H order block."
+      }
+     }
+    ]
+   },
+   "ETH": {
+    "bias": "Double bottom on 4H, in daily demand",
+    "note": "Long only after 1,560 breaks and price pulls back. Short only if the major demand area breaks.",
+    "zones": [
+     {
+      "n": "Upper supply",
+      "s": -1,
+      "lo": 1646,
+      "hi": 1660,
+      "tf": "4H"
+     },
+     {
+      "n": "Daily demand",
+      "s": 1,
+      "lo": 1525,
+      "hi": 1546,
+      "tf": "1D",
+      "at": 170
+     },
+     {
+      "n": "4H demand",
+      "s": 1,
+      "lo": 1422,
+      "hi": 1437,
+      "tf": "4H"
+     }
+    ],
+    "setups": [
+     {
+      "id": "l1",
+      "side": "long",
+      "type": "break-retest",
+      "name": "Breakout and pullback",
+      "level": 1560.7,
+      "targets": [
+       1592,
+       1646
+      ],
+      "at": 194,
+      "src": {
+       "level": "He says 1,560; the line is at 1,560.70.",
+       "targets": "Not spoken. Tip of his arrow, then the next supply box."
+      }
+     },
+     {
+      "id": "s1",
+      "side": "short",
+      "type": "break-retest",
+      "name": "Breakdown and pullback",
+      "level": 1525,
+      "targets": [
+       1437,
+       1406
+      ],
+      "at": 211,
+      "src": {
+       "level": "He says \"major area\"; this is the bottom of his demand box.",
+       "targets": "Not spoken. Next demand box, then the tip of his arrow."
+      }
+     }
+    ]
+   },
+   "GOLD": {
+    "bias": "Falling on 4H, demand at 3,552 already broken",
+    "note": "Only shorts. Price is just retracing: wait for a bearish candle, either at the broken 3,552 area or higher at 3,586.",
+    "zones": [
+     {
+      "n": "15m supply",
+      "s": -1,
+      "lo": 3586,
+      "hi": 3592,
+      "tf": "15m",
+      "at": 270
+     },
+     {
+      "n": "Broken demand",
+      "s": -1,
+      "lo": 3551.5,
+      "hi": 3556.5,
+      "tf": "4H",
+      "at": 251
+     }
+    ],
+    "setups": [
+     {
+      "id": "s1",
+      "side": "short",
+      "type": "zone-reject",
+      "name": "Rejection at broken demand",
+      "lo": 3551.5,
+      "hi": 3556.5,
+      "cancel": 3586,
+      "targets": [
+       3533,
+       3503
+      ],
+      "at": 263,
+      "src": {
+       "level": "He says about 3,552; the box runs 3,551.5 to 3,556.5.",
+       "targets": "Not spoken. Last 15m low, then the late-November low on his chart."
+      }
+     },
+     {
+      "id": "s2",
+      "side": "short",
+      "type": "zone-reject",
+      "name": "Rejection at 3,586",
+      "lo": 3586,
+      "hi": 3592,
+      "targets": [
+       3552,
+       3533
+      ],
+      "at": 270,
+      "src": {
+       "level": "He says 3,586; the box runs to 3,592.",
+       "targets": "Not spoken. Broken demand, then the last 15m low."
+      }
+     }
+    ]
+   }
+  }
+ }
+]
