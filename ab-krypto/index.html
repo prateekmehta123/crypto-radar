@@ -9,7 +9,7 @@ main,header{max-width:1440px;margin:auto;padding:0 20px}
 h1{font-size:22px;line-height:1.1;margin:0}h2{font-size:19px;margin:0 0 4px}h3{font-size:16px;margin:0}p{margin:0}
 a{color:var(--plan)}.dim{color:var(--dim)}.up{color:var(--up)}.dn{color:var(--dn)}
 button,input,select{font:inherit;color:inherit;background:var(--pan);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:6px 12px}
-button{cursor:pointer}button:hover{border-color:var(--dim)}:focus-visible{outline:2px solid var(--plan);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:6px;background:var(--plan);color:#24141a;font-weight:600;text-decoration:none}button{cursor:pointer}button:hover{border-color:var(--dim)}:focus-visible{outline:2px solid var(--plan);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 input,select{font-size:16px;width:100%}label{display:block;font-size:13px;color:var(--dim)}
 header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-block:16px}header .sp{flex:1}
@@ -41,7 +41,7 @@ footer{padding:36px 0 48px;font-size:13px;color:var(--dim);max-width:90ch}
 @media(max-width:700px){.stack tr:first-child{display:none}.stack tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding:10px 0}.stack td{border:0;padding:2px 6px 2px 0;text-align:left}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--dim)}.stack td:first-child,.stack td:last-child{grid-column:1/-1}}
 @media(max-width:600px){main,header{padding-inline:14px}#tabs{gap:6px}#tabs button{padding:8px}#tabs b{font-size:17px}#tabs .st{font-size:13px}#cv{height:360px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><div><h1>AB krypto plan desk</h1><div class="dim" id="vid"></div></div><div class="sp"></div><div class="dim" id="live">Loading prices…</div><button id="alert" aria-pressed="false">Alerts off</button></header>
+<header><div><h1>AB krypto plan desk</h1><div class="dim" id="vid"></div></div><div class="sp"></div><div class="dim" id="live">Loading prices…</div><a id="get" class="btn" target="_blank" rel="noopener" href="https://claude.ai/artifact/RAiJCJN6b77yHyMQkgH1D6">Get new video</a><button id="alert" aria-pressed="false">Alerts off</button></header>
 <main>
 <div id="err" role="alert" hidden></div>
 <div id="snap" role="status" hidden></div>
@@ -247,7 +247,7 @@ cv.onpointermove=e=>{const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.lef
 cv.addEventListener('wheel',e=>{e.preventDefault();view.n=Math.max(30,Math.min(600,Math.round(view.n*(e.deltaY>0?1.12:.89))));draw()},{passive:false});
 new ResizeObserver(draw).observe(cv);
 $('alert').onclick=async()=>{alerts=!alerts;$('alert').setAttribute('aria-pressed',alerts);$('alert').textContent=alerts?'Alerts on':'Alerts off';if(alerts)try{new AudioContext().resume();await Notification.requestPermission()}catch{}};
-addEventListener('focus',()=>document.title='AB krypto plan desk');
+let asked=0;addEventListener('focus',async()=>{document.title='AB krypto plan desk';if(HOST&&Date.now()-asked>15000){asked=Date.now();const id=plans()[0].id;await news();if(plans()[0].id!==id){compute();draw()}}});
 const set=load('set',{});['acct','risk','fee','style'].forEach(i=>{if(set[i]!==undefined)$(i).value=set[i];$(i).onchange=()=>{set[i]=$(i).value;save('set',set);compute();draw()}});
 const lab=()=>{const t=$('ft').value;$('d2').hidden=t==='break-retest';$('l1').textContent=t==='break-retest'?'Break level':t==='zone-reject'?'Zone bottom':'Liquidity level';$('l2').textContent=t==='zone-reject'?'Zone top':'Cancel level'};$('ft').onchange=lab;lab();
 $('f').onsubmit=e=>{e.preventDefault();const a=$('fa').value,side=$('fs').value,type=$('ft').value,x=+$('f1').value,y=+$('f2').value,s=side==='long'?1:-1,tg=$('fg').value.split(',').map(v=>+v.trim()).filter(v=>v>0).sort((p,q)=>(p-q)*s),bad=m=>$('fm').textContent=m;
@@ -268,7 +268,7 @@ const RULES=[['Read the trend',60,'Higher highs with lows holding is bullish. Lo
 $('rules').innerHTML=RULES.map(([h,t,x])=>'<li><b>'+h+'</b>'+x+' <a target="_blank" rel="noopener" href="https://youtu.be/b4FOEGD8p-0?t='+t+'">'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'</a></li>').join('');
 for(const key in SNAP.k){const [t0,ms,...v]=SNAP.k[key],k=[];for(let j=0;j<v.length;j+=5)k.push({t:t0+v[j]*ms,o:v[j+1],h:v[j+2],l:v[j+3],c:v[j+4]});D[key]=k;ST[key]=E.structure(k.slice(0,-1))}
 bars();compute();draw();
-const news=async()=>{if(!HOST)return;try{const r=await fetch('plans.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j))remote=j.map(p=>({...p,from:Date.parse(p.from)})).filter(p=>p.from&&p.assets)}catch{}};
-(async()=>{await news();await refresh(TF);setTimeout(()=>backtest(cur),3000);let n=0;setInterval(async()=>{if(document.hidden&&!alerts)return;n++;if(n%40===0)await news();refresh(n%8?['15m']:TF)},15000)})();
+const news=async()=>{if(!HOST)return;try{const r=await fetch('plans.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j))remote=j.map(p=>({...p,from:Date.parse(p.from)})).filter(p=>p.from&&p.assets)}catch{}};
+(async()=>{await news();await refresh(TF);setTimeout(()=>backtest(cur),3000);let n=0;setInterval(async()=>{if(document.hidden&&!alerts)return;n++;if(n%8===0)await news();refresh(n%8?['15m']:TF)},15000)})();
 }
 </script></body></html>
