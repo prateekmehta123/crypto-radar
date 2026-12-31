@@ -75,7 +75,7 @@ footer{padding:36px 0 48px;font-size:13px;color:var(--dim);max-width:90ch}
 <footer>Unofficial. Not made by or connected with AB krypto; the plans link to his videos. Signals and paper trades only; this page never places an order. Stops are not given in the videos, so the dashboard sets them: 1.5 ATR beyond a broken level, or half an ATR beyond the rejection high or low, using ATR(14) on 15m candles. Break setups enter with a limit order just in front of the level; zone setups enter when the rejection candle closes. A first target that pays less than the risk is skipped for the next one. Prices come from Hyperliquid perps (BTC, ETH, xyz:GOLD), with Binance spot as backup; his charts use Binance spot and ICE gold, so levels can differ slightly. A plan stays active for 24 hours, and paper trades cover the last 50 days. If a stop and target fall in the same candle, the stop counts. Not financial advice.</footer>
 </main>
 <script>
-</script><script src="engine.js"></script><script>
+</script><script src="engine.js?v=2"></script><script>
 /* One entry per daily video, newest first. "said" = spoken in the video, "chart" = read off his drawing, built = the setup is worked out from his zone plus his strategy rules. */
 const PLANS = [{
   id: '2026-12-30', video: 'mVNHmKeYyc8', from: Date.parse('2026-12-30T10:16:17+05:30'), hours: 24,
@@ -166,7 +166,7 @@ function compute(){
 function ping(q){const t=q.a+' '+q.S.side+': '+say(q);try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();g.gain.value=.15;o.connect(g).connect(c.destination);o.frequency.value=q.S.side==='long'?880:520;o.start();o.stop(c.currentTime+.5)}catch{}
   try{new Notification('AB krypto plan desk',{body:t})}catch{} document.title='● '+t}
 
-const want=S=>S.type==='break-retest'?['15m close '+(S.side==='long'?'above ':'below ')+S.level.toLocaleString('en-US'),'Pullback fills the limit order']:
+const want=S=>S.type==='break-retest'?['15m close '+(S.side==='long'?'above ':'below ')+S.level.toLocaleString('en-US'),S.entry?'Pullback to '+S.entry.toLocaleString('en-US')+' fills the limit order':'Pullback fills the limit order']:
   S.type==='sweep-fail'?['Liquidity '+(S.side==='short'?'below ':'above ')+S.sweep.toLocaleString('en-US')+' taken',(S.side==='short'?'Lower high under ':'Higher low above ')+S.cap.toLocaleString('en-US'),'Close beyond that turn candle']:
   ['Price reaches '+S.lo.toLocaleString('en-US')+' to '+S.hi.toLocaleString('en-US'),(S.side==='short'?'Bearish close back below ':'Bullish close back above ')+(S.side==='short'?S.lo:S.hi).toLocaleString('en-US')];
 function say(q){const x=q.x,t=x.trade;return x.state==='open'?'in trade from '+f(t.e,q.a)+', '+R(t.now):x.state==='closed'?'closed '+R(t.r):x.state==='waiting'&&q.S.type==='break-retest'&&x.steps.length?'place limit order at '+f(x.draft.e,q.a):x.state==='waiting'?'waiting for '+want(q.S)[Math.min(x.steps.length,want(q.S).length-1)].replace(/^./,c=>c.toLowerCase()).replace('price reaches','price to reach').replace(/^bearish/,'a bearish').replace(/^bullish/,'a bullish'):x.state}

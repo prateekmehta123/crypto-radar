@@ -18,11 +18,11 @@ Setup: `id`, `side`, `type`, `name`, `targets` (one or two, nearest first), `at`
 
 | type | use it when he says | fields |
 |---|---|---|
-| `break-retest` | wait for a breakout or breakdown, then the retracement | `level` |
+| `break-retest` | wait for a breakout or breakdown, then the retracement | `level`, optional `entry` when he names a pullback price away from the broken level (30 Dec style plans leave it out; 31 Dec breaks 51,477 and buys at 50,800) |
 | `zone-reject` | take a rejection or bounce from a supply, demand or order block | `lo`, `hi`, optional `cancel` |
 | `sweep-fail` | liquidity is taken, then the break fails and a lower high (or higher low) forms | `sweep`, `cap` |
 
-The page works out entries and stops itself. Do not write them in `plans.json`.
+The page works out the final entry and stop itself. Apart from the optional pullback `entry` price he names, do not write them in `plans.json`.
 
 ## His strategy
 

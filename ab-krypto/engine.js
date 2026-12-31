@@ -100,13 +100,13 @@ const E = (() => {
     for (let i = 0; i < k.length; i++) {
       const b = k[i], a = A[i], end = b.t + 9e5;
       if (end <= from) continue;
-      if (phase === 0 || S.type !== 'break-retest') out.draft = S.type === 'break-retest' ? plan(S.level + s * tol * a, S.level - s * 1.5 * a, false) :
+      if (phase === 0 || S.type !== 'break-retest') out.draft = S.type === 'break-retest' ? plan((S.entry ?? S.level) + s * tol * a, (S.entry ?? S.level) - s * 1.5 * a, false) :
         S.type === 'sweep-fail' ? plan((S.sweep + S.cap) / 2, S.cap - s * a * .5, false) :
         plan(s < 0 ? S.lo : S.hi, s < 0 ? Math.max(S.hi, ext ?? 0) + a * .5 : Math.min(S.lo, ext ?? Infinity) - a * .5, false);
       if (end > to) { if (out.state === 'waiting') out.state = 'expired'; break; }
       if (S.type === 'break-retest') {
         const past = x => (x - S.level) * s > 0;
-        if (phase === 0 && past(b.c)) { phase = 1; out.draft = plan(S.level + s * tol * a, S.level - s * 1.5 * a, true); step('15m close beyond ' + S.level, end); continue; }
+        if (phase === 0 && past(b.c)) { phase = 1; out.draft = plan((S.entry ?? S.level) + s * tol * a, (S.entry ?? S.level) - s * 1.5 * a, true); step('15m close beyond ' + S.level, end); continue; }
         if (phase === 1) {
           const d = out.draft;
           if (s > 0 ? b.l <= d.e : b.h >= d.e) { step('Pullback filled the limit order', b.t); enter(i, d.sl, s > 0 ? Math.min(d.e, b.o) : Math.max(d.e, b.o)); break; }

@@ -29,7 +29,7 @@ const clean = (o, w) => { if (typeof o === 'string') { if (/[<>]/.test(o)) bad(w
         if (A.setups.findIndex(x => x.id === S.id) !== i || !S.id) bad(m + ': id missing or repeated');
         if (!['long', 'short'].includes(S.side)) bad(m + ': side'); if (!S.name || !S.src || !S.src.level || !S.src.targets) bad(m + ': needs name and src.level, src.targets');
         let ref;
-        if (S.type === 'break-retest') { near(S.level, m + ' level'); ref = S.level; }
+        if (S.type === 'break-retest') { near(S.level, m + ' level'); ref = S.level; if (S.entry !== undefined) { near(S.entry, m + ' entry'); if ((S.level - S.entry) * s <= 0) bad(m + ': entry must be on the pullback side of level'); } }
         else if (S.type === 'zone-reject') { near(S.lo, m + ' lo'); near(S.hi, m + ' hi'); if (S.lo >= S.hi) bad(m + ': lo must be below hi'); ref = s < 0 ? S.lo : S.hi; if (S.cancel !== undefined && (S.cancel - (s < 0 ? S.hi : S.lo)) * -s <= 0) bad(m + ': cancel is on the wrong side'); }
         else if (S.type === 'sweep-fail') { near(S.sweep, m + ' sweep'); near(S.cap, m + ' cap'); if ((S.cap - S.sweep) * -s <= 0) bad(m + ': cap must be beyond the failed breakout'); ref = S.sweep; }
         else return bad(m + ': unknown type ' + S.type);

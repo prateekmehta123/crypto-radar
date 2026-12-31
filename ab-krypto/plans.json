@@ -1,5 +1,185 @@
 [
  {
+  "id": "2026-12-31",
+  "video": "7iDhTs7RegE",
+  "from": "2026-12-31T10:03:03+05:30",
+  "hours": 24,
+  "title": "BTC, ETH & GOLD Big Update, 31 Dec 2026",
+  "assets": {
+   "BTC": {
+    "bias": "Bullish, longs only",
+    "note": "The breakout worked and he sees room up to about 55,500. Buy a pullback to 49,700, or if the recent high breaks first, buy the pullback to 50,800. No shorts unless the whole move fails, which he thinks is very unlikely.",
+    "zones": [
+     {
+      "n": "15m demand",
+      "s": 1,
+      "lo": 49613,
+      "hi": 49887,
+      "tf": "15m",
+      "at": 70
+     },
+     {
+      "n": "Broken supply",
+      "s": 1,
+      "lo": 49900,
+      "hi": 50120,
+      "tf": "4H"
+     }
+    ],
+    "setups": [
+     {
+      "id": "l1",
+      "side": "long",
+      "type": "break-retest",
+      "name": "New high, then pullback to 50,800",
+      "level": 51477,
+      "entry": 50800,
+      "targets": [
+       53075,
+       55135
+      ],
+      "at": 77,
+      "src": {
+       "level": "He marks the recent high at 51,477 and says to buy the pullback to 50,800.",
+       "targets": "Tip of his arrow, then the top of the 4H drop he points to. He says 55,500; his cursor is at 55,135."
+      }
+     },
+     {
+      "id": "l2",
+      "side": "long",
+      "type": "zone-reject",
+      "name": "Deeper pullback to 49,700",
+      "lo": 49613,
+      "hi": 49887,
+      "targets": [
+       51477,
+       55135
+      ],
+      "at": 70,
+      "src": {
+       "level": "He says 49,700 to 49,800; the box runs 49,613 to 49,887.",
+       "targets": "The recent high, then his upside area."
+      }
+     }
+    ]
+   },
+   "ETH": {
+    "bias": "Bullish, but sitting at 4H and daily supply",
+    "note": "Longs only. Buy a pullback to about 1,593, or wait for the supply box to break and buy the pullback to 1,639.",
+    "zones": [
+     {
+      "n": "Daily supply",
+      "s": -1,
+      "lo": 1646.5,
+      "hi": 1665.7,
+      "tf": "1D",
+      "at": 148
+     },
+     {
+      "n": "15m demand",
+      "s": 1,
+      "lo": 1580,
+      "hi": 1593.5,
+      "tf": "15m",
+      "at": 160
+     }
+    ],
+    "setups": [
+     {
+      "id": "l1",
+      "side": "long",
+      "type": "zone-reject",
+      "name": "Pullback to 1,593",
+      "lo": 1580,
+      "hi": 1593.5,
+      "targets": [
+       1646.5,
+       1665.7
+      ],
+      "at": 158,
+      "src": {
+       "level": "He says 1,593, later 1,589; the box runs 1,580 to 1,593.5.",
+       "targets": "Not spoken. Bottom, then top, of the supply box above."
+      }
+     },
+     {
+      "id": "l2",
+      "side": "long",
+      "type": "break-retest",
+      "name": "Supply breaks, then pullback to 1,639",
+      "level": 1665.7,
+      "entry": 1639,
+      "targets": [
+       1684.4
+      ],
+      "at": 166,
+      "src": {
+       "level": "He says buy the pullback to 1,639 after a breakout; the box top is 1,665.7.",
+       "targets": "Not spoken. The next level marked on his price scale."
+      }
+     }
+    ]
+   },
+   "GOLD": {
+    "bias": "Bouncing toward 4H supply",
+    "note": "First choice is a long after a pullback. If price goes straight up to about 3,611 instead, wait for a rejection there and short.",
+    "zones": [
+     {
+      "n": "4H supply",
+      "s": -1,
+      "lo": 3605.2,
+      "hi": 3621.9,
+      "tf": "4H",
+      "at": 262
+     },
+     {
+      "n": "Pullback area",
+      "s": 1,
+      "lo": 3533.5,
+      "hi": 3547.5,
+      "tf": "15m",
+      "at": 220
+     }
+    ],
+    "setups": [
+     {
+      "id": "l1",
+      "side": "long",
+      "type": "zone-reject",
+      "name": "Pullback long",
+      "lo": 3533.5,
+      "hi": 3547.5,
+      "targets": [
+       3605.2
+      ],
+      "at": 217,
+      "src": {
+       "level": "He gives no number. This is where the arrow he draws dips before turning up.",
+       "targets": "His arrow ends at the 3,605 line."
+      }
+     },
+     {
+      "id": "s1",
+      "side": "short",
+      "type": "zone-reject",
+      "name": "Rejection at 3,611",
+      "lo": 3605.2,
+      "hi": 3621.9,
+      "targets": [
+       3547.5,
+       3507
+      ],
+      "at": 228,
+      "src": {
+       "level": "He says about 3,611; the box runs 3,605 to 3,622.",
+       "targets": "The pullback area, then the tip of his arrow."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
   "id": "2026-12-30",
   "video": "mVNHmKeYyc8",
   "from": "2026-12-30T10:16:17+05:30",
