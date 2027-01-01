@@ -1,5 +1,103 @@
 [
  {
+  "id": "2027-01-01",
+  "video": "cMc6Z-q7yQ8",
+  "from": "2027-01-01T12:32:45+05:30",
+  "hours": 24,
+  "title": "Bitcoin, ETH and SOL Update, 1 Jan 2027",
+  "assets": {
+   "BTC": {
+    "bias": "Undecided, depends on 4H demand holding",
+    "note": "The daily breakout above about 50,400 failed. If the 4H demand area holds and price turns up from it, plan a long. If price breaks below 48,400, short the pullback.",
+    "zones": [
+     {
+      "n": "4H demand",
+      "s": 1,
+      "lo": 48405,
+      "hi": 48860,
+      "tf": "4H",
+      "at": 42
+     }
+    ],
+    "setups": [
+     {
+      "id": "l1",
+      "side": "long",
+      "type": "zone-reject",
+      "name": "4H demand holds",
+      "lo": 48405,
+      "hi": 48860,
+      "targets": [
+       49840,
+       50424
+      ],
+      "at": 80,
+      "src": {
+       "level": "He says the area down to 48,400 must hold; the box runs 48,405 to 48,860.",
+       "targets": "Not spoken. The first peak of his arrow, then the daily breakout line he drops at 50,424. Captions say 5400."
+      }
+     },
+     {
+      "id": "s1",
+      "side": "short",
+      "type": "break-retest",
+      "name": "Demand breaks, then pullback",
+      "level": 48400,
+      "targets": [
+       47683,
+       46300
+      ],
+      "at": 55,
+      "src": {
+       "level": "He says short the pullback if 48,400 breaks; his cursor is at 48,391 to 48,404.",
+       "targets": "Not spoken. The low marked at 47,683, then the tip of his arrow."
+      }
+     }
+    ]
+   },
+   "ETH": {
+    "bias": "Stronger than BTC, longs only",
+    "note": "Price is back in the zone he wanted and the daily high has broken. Wait for a dip that traps sellers, then buy. He sees no short. If BTC fails to hold, he does not expect ETH to hold alone.",
+    "zones": [
+     {
+      "n": "Daily supply",
+      "s": -1,
+      "lo": 1646.5,
+      "hi": 1665.7,
+      "tf": "1D"
+     },
+     {
+      "n": "1H demand",
+      "s": 1,
+      "lo": 1580,
+      "hi": 1593.5,
+      "tf": "1H",
+      "at": 112
+     }
+    ],
+    "setups": [
+     {
+      "id": "l1",
+      "side": "long",
+      "type": "zone-reject",
+      "name": "Trap dip into demand",
+      "lo": 1580,
+      "hi": 1593.5,
+      "targets": [
+       1619,
+       1646.5
+      ],
+      "at": 129,
+      "src": {
+       "level": "He gives no number. The box runs 1,580 to 1,593.5 and his arrow dips to about 1,579.",
+       "targets": "Not spoken. The peak of his arrow, then the supply box above."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
   "id": "2026-12-31",
   "video": "7iDhTs7RegE",
   "from": "2026-12-31T10:03:03+05:30",
